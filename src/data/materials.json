@@ -1,0 +1,104 @@
+[
+  {
+    "id": "sandstone",
+    "number": "01",
+    "name": "Sandstone",
+    "swatch": "#D8C8B3",
+    "finish": "Honed & brushed, matte",
+    "note": "Quarried in Rajasthan and finished with a velvet hone that keeps interiors naturally cool underfoot.",
+    "shape": "arch",
+    "asset": {
+      "src": "/images/material-sandstone.jpg",
+      "alt": "Honed beige Indian sandstone slab macro",
+      "brief": "Honed Indian sandstone slab with fine mineral veining",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center center"
+    }
+  },
+  {
+    "id": "walnut",
+    "number": "02",
+    "name": "Walnut",
+    "swatch": "#49372D",
+    "finish": "Hand-rubbed linseed & beeswax",
+    "note": "Seasoned hardwood joinery detailed with quiet chamfers and concealed mortise seams.",
+    "shape": "square",
+    "asset": {
+      "src": "/images/material-walnut.jpg",
+      "alt": "Oiled dark walnut timber grain macro",
+      "brief": "Oiled dark walnut timber joinery and chamfered edge",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center center"
+    }
+  },
+  {
+    "id": "lime-plaster",
+    "number": "03",
+    "name": "Lime plaster",
+    "swatch": "#E9E1D3",
+    "finish": "Three-coat hand-trowelled araish",
+    "note": "Breathable slaked lime and marble dust that catches raking sunlight with a soft mineral depth.",
+    "shape": "arch",
+    "asset": {
+      "src": "/images/material-lime.jpg",
+      "alt": "Hand-trowelled warm ivory lime plaster wall macro",
+      "brief": "Three-coat hand-trowelled ivory lime plaster",
+      "sample": true,
+      "tone": "tone3",
+      "focal": "center center"
+    }
+  },
+  {
+    "id": "terracotta",
+    "number": "04",
+    "name": "Terracotta",
+    "swatch": "#A65F45",
+    "finish": "Kiln-fired unglazed clay, sealed with raw oil",
+    "note": "Pressed by hand in small kilns for verandas, courtyards and warm threshold borders.",
+    "shape": "square",
+    "asset": {
+      "src": "/images/material-terracotta.jpg",
+      "alt": "Handmade unglazed terracotta clay tiles macro",
+      "brief": "Handmade unglazed red-ochre terracotta tiles",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center center"
+    }
+  },
+  {
+    "id": "handloom",
+    "number": "05",
+    "name": "Handloom",
+    "swatch": "#626B50",
+    "finish": "Unbleached khadi cotton & raw mulberry silk",
+    "note": "Woven on pit looms in natural olive and ivory dyes, bringing tactile softness to low timber seating.",
+    "shape": "arch",
+    "asset": {
+      "src": "/images/project-03.jpg",
+      "alt": "Raw muted olive and ivory handloom upholstery macro",
+      "brief": "Olive and ivory handloom upholstery in raking light",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center 78%"
+    }
+  },
+  {
+    "id": "brass",
+    "number": "06",
+    "name": "Brass",
+    "swatch": "#B08D57",
+    "finish": "Sand-cast & hand-beaten, unlacquered",
+    "note": "Left unlacquered so hardware, urlis and lamp shades deepen gracefully with touch and time.",
+    "shape": "square",
+    "asset": {
+      "src": "/images/hero-arch.jpg",
+      "alt": "Hand-beaten patinated Indian brass vessel detail",
+      "brief": "Hand-beaten unlacquered brass vessel on natural stone",
+      "sample": true,
+      "tone": "tone3",
+      "focal": "35% 75%"
+    }
+  }
+]

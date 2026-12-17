@@ -1,0 +1,58 @@
+[
+  {
+    "number": "01",
+    "title": "Residential Interior Design",
+    "shortNote": "Full-home architectural planning & finish specification",
+    "description": "End-to-end interior architecture from structural layout and electrical choreography to bespoke millwork, stone detailing and site execution.",
+    "variant": "photo-plate",
+    "asset": {
+      "src": "/images/project-01.jpg",
+      "alt": "Completed contemporary Indian residential living space",
+      "brief": "Sunlit living hall with arched threshold and stone flooring",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center 45%"
+    }
+  },
+  {
+    "number": "02",
+    "title": "Interior Decoration",
+    "shortNote": "Furnishing, drapery, art & object curation",
+    "description": "Layering finished shells with custom upholstery, handwoven rugs, ceramic vessels, lighting fixtures and heirloom art.",
+    "variant": "surface"
+  },
+  {
+    "number": "03",
+    "title": "Space Planning",
+    "shortNote": "Sightlines, circulation & climate flow",
+    "description": "Re-drawing floor plans around natural daylight, cross-ventilation, privacy gradients and calm daily movement.",
+    "variant": "dark-plan"
+  },
+  {
+    "number": "04",
+    "title": "Furniture & Material Selection",
+    "shortNote": "Stone quarries, timber yards & looms",
+    "description": "Curating honed Indian stone, oiled walnut, breathable lime plaster and handloom textiles alongside custom piece drawings.",
+    "linkLabel": "Library",
+    "linkHref": "/#materials",
+    "variant": "olive-band"
+  },
+  {
+    "number": "05",
+    "title": "Renovation & Transformation",
+    "shortNote": "Adaptive reuse & sensitive restoration",
+    "description": "Breathing quiet modern clarity into older apartments, heritage bungalows and bare concrete developer shells.",
+    "linkLabel": "Before / after",
+    "linkHref": "/#transformation",
+    "variant": "surface"
+  },
+  {
+    "number": "06",
+    "title": "Design Consultation",
+    "shortNote": "Focused advisory & pre-purchase review",
+    "description": "Private 90-minute architectural reviews for layout feasibility, material palettes or new-home evaluation.",
+    "linkLabel": "Book a session",
+    "linkHref": "/#consult",
+    "variant": "outline-arch"
+  }
+]

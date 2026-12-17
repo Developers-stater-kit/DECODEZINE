@@ -1,0 +1,492 @@
+[
+  {
+    "slug": "jaipur-courtyard-residence",
+    "number": "01",
+    "placeholder": true,
+    "title": "Courtyard House",
+    "type": "Private residence",
+    "city": "Jaipur",
+    "year": "2026",
+    "area": "5,400 sq ft",
+    "scope": ["Interior architecture", "Custom furniture", "Material curation", "Lighting"],
+    "summary": "A quiet sandstone and walnut residence arranged around a planted central courtyard that softens desert heat into filtered afternoon calm.",
+    "cover": {
+      "src": "/images/project-01.jpg",
+      "alt": "Sunlit Jaipur courtyard living room with sandstone floor and walnut daybed",
+      "brief": "Courtyard-facing living room, sandstone plinths, walnut daybed, linen drapes",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center 45%"
+    },
+    "thumb": {
+      "src": "/images/project-01.jpg",
+      "alt": "Courtyard House thumbnail",
+      "brief": "Jaipur living room opening to veranda",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center 45%"
+    },
+    "gallery": [
+      {
+        "src": "/images/jaali-light.jpg",
+        "alt": "Filtered sunlight through sandstone jaali",
+        "brief": "Carved sandstone jaali casting afternoon lattice shadows",
+        "sample": true,
+        "tone": "tone2"
+      },
+      {
+        "src": "/images/material-sandstone.jpg",
+        "alt": "Honed Rajasthan sandstone detail",
+        "brief": "Honed local sandstone flooring macro",
+        "sample": true,
+        "tone": "tone1"
+      },
+      {
+        "src": "/images/hero-detail.jpg",
+        "alt": "Walnut joinery and stone ledge",
+        "brief": "Fluted walnut panelling meeting honed stone sill",
+        "sample": true,
+        "tone": "tone3"
+      },
+      {
+        "src": "/images/craft-hands.jpg",
+        "alt": "Artisan applying lime araish plaster",
+        "brief": "Hand-trowelled lime plaster wall finish",
+        "sample": true,
+        "tone": "tone2"
+      },
+      {
+        "src": "/images/courtyard-final.jpg",
+        "alt": "Central courtyard view with brass urli",
+        "brief": "Open-to-sky courtyard with walnut columns and urli",
+        "sample": true,
+        "tone": "tone1"
+      }
+    ],
+    "materials": ["sandstone", "walnut", "lime-plaster", "brass"],
+    "story": [
+      {
+        "heading": "Brief",
+        "body": "A three-generation family sought a residence in Jaipur that felt airy and contemporary without losing the thermal quiet of traditional havelis."
+      },
+      {
+        "heading": "Approach",
+        "body": "We stripped back heavy gypsum partitions, surfaced walls in breathable araish lime plaster, and anchored every room along a continuous sandstone datum."
+      },
+      {
+        "heading": "Result",
+        "body": "Rooms shift effortlessly from crisp morning light to warm lamp-lit evenings, anchored by custom walnut seating and a central brass urli."
+      }
+    ]
+  },
+  {
+    "slug": "worli-sea-apartment",
+    "number": "02",
+    "placeholder": true,
+    "title": "Malabar Veranda",
+    "type": "Family apartment",
+    "city": "Mumbai",
+    "year": "2026",
+    "area": "3,200 sq ft",
+    "scope": ["Space planning", "Interior design", "Bespoke joinery", "Styling"],
+    "summary": "A sea-facing Mumbai apartment reshaped around coastal cross-breezes, woven cane dining chairs and matte lime-washed walls.",
+    "cover": {
+      "src": "/images/project-02.jpg",
+      "alt": "Mumbai sea-breeze living and dining room with cane chairs and lime walls",
+      "brief": "Sea-facing dining and living space with cane chairs and clay vessels",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center 50%"
+    },
+    "thumb": {
+      "src": "/images/project-02.jpg",
+      "alt": "Malabar Veranda thumbnail",
+      "brief": "Mumbai living and dining room",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center 50%"
+    },
+    "gallery": [
+      {
+        "src": "/images/material-lime.jpg",
+        "alt": "Hand-trowelled lime plaster wall",
+        "brief": "Warm matte lime plaster resistant to coastal humidity",
+        "sample": true,
+        "tone": "tone3"
+      },
+      {
+        "src": "/images/material-walnut.jpg",
+        "alt": "Oiled dark walnut joinery detail",
+        "brief": "Custom dining table walnut edge detail",
+        "sample": true,
+        "tone": "tone1"
+      },
+      {
+        "src": "/images/hero-arch.jpg",
+        "alt": "Arched threshold to living lounge",
+        "brief": "Arched passage between dining and lounge",
+        "sample": true,
+        "tone": "tone2"
+      },
+      {
+        "src": "/images/material-terracotta.jpg",
+        "alt": "Handmade clay tile detail",
+        "brief": "Terracotta veranda accent tiles",
+        "sample": true,
+        "tone": "tone3"
+      },
+      {
+        "src": "/images/hero-detail.jpg",
+        "alt": "Stone and timber console detail",
+        "brief": "Fluted walnut console with honed stone top",
+        "sample": true,
+        "tone": "tone1"
+      }
+    ],
+    "materials": ["lime-plaster", "walnut", "terracotta", "handloom"],
+    "story": [
+      {
+        "heading": "Brief",
+        "body": "Reclaim natural light and sea breeze inside a compartmentalised 1990s high-rise apartment for a family of four."
+      },
+      {
+        "heading": "Approach",
+        "body": "Non-structural walls along the west facade were opened into arched portals, unifying dining, reading and living zones."
+      },
+      {
+        "heading": "Result",
+        "body": "A calm coastal home where woven cane, raw khadi linen and warm timber balance the glare of the Arabian Sea."
+      }
+    ]
+  },
+  {
+    "slug": "lutyens-terrace-penthouse",
+    "number": "03",
+    "placeholder": true,
+    "title": "Amaltas Terrace",
+    "type": "Penthouse",
+    "city": "New Delhi",
+    "year": "2025",
+    "area": "4,600 sq ft",
+    "scope": ["Full interior architecture", "Terrace pavilion", "Art curation"],
+    "summary": "A double-height New Delhi penthouse defined by fluted walnut panelling, travertine plinths and olive handloom upholstery.",
+    "cover": {
+      "src": "/images/project-03.jpg",
+      "alt": "Double-height Delhi penthouse lounge with fluted walnut and olive sofa",
+      "brief": "Double-height lounge with fluted walnut panelling and olive linen seating",
+      "sample": true,
+      "tone": "tone3",
+      "focal": "center 45%"
+    },
+    "thumb": {
+      "src": "/images/project-03.jpg",
+      "alt": "Amaltas Terrace thumbnail",
+      "brief": "Delhi double-height penthouse lounge",
+      "sample": true,
+      "tone": "tone3",
+      "focal": "center 45%"
+    },
+    "gallery": [
+      {
+        "src": "/images/material-walnut.jpg",
+        "alt": "Fluted walnut joinery detail",
+        "brief": "Oiled walnut vertical fluting",
+        "sample": true,
+        "tone": "tone1"
+      },
+      {
+        "src": "/images/material-sandstone.jpg",
+        "alt": "Travertine and sandstone plinth finish",
+        "brief": "Honed stone coffee plinth surface",
+        "sample": true,
+        "tone": "tone2"
+      },
+      {
+        "src": "/images/jaali-light.jpg",
+        "alt": "Shadow play across terrace wall",
+        "brief": "Late afternoon shadow geometry",
+        "sample": true,
+        "tone": "tone3"
+      },
+      {
+        "src": "/images/craft-hands.jpg",
+        "alt": "Craftsperson finishing lime wall",
+        "brief": "Artisan wall finishing",
+        "sample": true,
+        "tone": "tone1"
+      },
+      {
+        "src": "/images/project-01.jpg",
+        "alt": "Adjacent library corner",
+        "brief": "Quiet reading corner adjoining terrace",
+        "sample": true,
+        "tone": "tone2"
+      }
+    ],
+    "materials": ["walnut", "sandstone", "handloom", "brass"],
+    "story": [
+      {
+        "heading": "Brief",
+        "body": "Transform an oversized penthouse volume into intimate zones suited for quiet reading and evening gatherings."
+      },
+      {
+        "heading": "Approach",
+        "body": "Vertical walnut fluting grounds the double-height living room while low-slung linen seating keeps sightlines open to tree canopies."
+      },
+      {
+        "heading": "Result",
+        "body": "Acoustically hushed, warm and grounded — proof that scale feels luxurious only when tempered by human warmth."
+      }
+    ]
+  },
+  {
+    "slug": "indiranagar-garden-suite",
+    "number": "04",
+    "placeholder": true,
+    "title": "Rain Tree Suite",
+    "type": "Bedroom suite",
+    "city": "Bengaluru",
+    "year": "2025",
+    "area": "1,450 sq ft",
+    "scope": ["Suite planning", "Custom bed & wardrobe", "Textiles"],
+    "summary": "A tranquil primary bedroom suite shaded by rain trees, pairing a low teak platform bed with hand-spun ivory khadi drapery.",
+    "cover": {
+      "src": "/images/hero-arch.jpg",
+      "alt": "Serene Bengaluru bedroom suite with warm plaster and walnut framing",
+      "brief": "Minimalist suite with arched doorway, lime walls and morning light",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center 35%"
+    },
+    "thumb": {
+      "src": "/images/hero-arch.jpg",
+      "alt": "Rain Tree Suite thumbnail",
+      "brief": "Sunlit suite and arched passage",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center 35%"
+    },
+    "gallery": [
+      { "alt": "Handloom linen bedding detail", "brief": "Hand-spun cotton weave on teak frame", "sample": false, "tone": "tone2" },
+      { "src": "/images/material-walnut.jpg", "alt": "Oiled timber joinery", "brief": "Mortise-and-tenon wardrobe detail", "sample": true, "tone": "tone1" },
+      { "src": "/images/material-lime.jpg", "alt": "Matte lime bedroom wall", "brief": "Soft ivory lime plaster behind headboard", "sample": true, "tone": "tone3" },
+      { "alt": "Brass bedside sconce", "brief": "Patina brass reading lamp in evening light", "sample": false, "tone": "tone2" },
+      { "src": "/images/hero-detail.jpg", "alt": "Stone and timber sill", "brief": "Window seating ledge in honed stone", "sample": true, "tone": "tone1" }
+    ],
+    "materials": ["walnut", "lime-plaster", "handloom", "brass"],
+    "story": [
+      {
+        "heading": "Brief",
+        "body": "Design an inward-looking bedroom sanctuary insulated from city noise with zero visual clutter."
+      },
+      {
+        "heading": "Approach",
+        "body": "Wardrobes recess flush into lime-plaster walls while a carved teak platform anchors the room at floor level."
+      },
+      {
+        "heading": "Result",
+        "body": "Morning light filters through two layers of unbleached cotton, turning the suite into a quiet garden pavilion."
+      }
+    ]
+  },
+  {
+    "slug": "alibaug-monsoon-pavilion",
+    "number": "05",
+    "placeholder": true,
+    "title": "Mandwa Pavilion",
+    "type": "Farmhouse",
+    "city": "Alibaug",
+    "year": "2025",
+    "area": "6,200 sq ft",
+    "scope": ["Veranda interiors", "Furniture design", "Monsoon material spec"],
+    "summary": "A weekend farmhouse built around deep terracotta verandas, a carved walnut jhula swing and salt-air-tolerant stone finishes.",
+    "cover": {
+      "src": "/images/courtyard-final.jpg",
+      "alt": "Alibaug farmhouse veranda with terracotta tiles and carved wooden jhula",
+      "brief": "Open veranda pavilion, handmade terracotta tiles, suspended walnut jhula swing",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center center"
+    },
+    "thumb": {
+      "src": "/images/courtyard-final.jpg",
+      "alt": "Mandwa Pavilion thumbnail",
+      "brief": "Veranda pavilion and timber swing",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center center"
+    },
+    "gallery": [
+      { "src": "/images/material-terracotta.jpg", "alt": "Handmade terracotta floor tiles", "brief": "Unglazed terracotta veranda paving", "sample": true, "tone": "tone2" },
+      { "src": "/images/courtyard-final.jpg", "alt": "Courtyard seating and jhula view", "brief": "Living veranda looking onto central courtyard", "sample": true, "tone": "tone1" },
+      { "src": "/images/jaali-light.jpg", "alt": "Filtered veranda sunlight", "brief": "Afternoon light through stone screen", "sample": true, "tone": "tone3" },
+      { "alt": "Brass chains and teak jhula", "brief": "Cast brass links supporting carved walnut swing", "sample": false, "tone": "tone2" },
+      { "src": "/images/craft-hands.jpg", "alt": "On-site plaster artisan", "brief": "Hand-burnished lime finish", "sample": true, "tone": "tone1" }
+    ],
+    "materials": ["terracotta", "walnut", "sandstone", "brass"],
+    "story": [
+      {
+        "heading": "Brief",
+        "body": "Outfit a coastal weekend home that welcomes wet monsoon feet, large family lunches and slow afternoons."
+      },
+      {
+        "heading": "Approach",
+        "body": "Everything was specified for graceful patina: unglazed clay tiles, oiled teak, raw brass hardware and washable dhurries."
+      },
+      {
+        "heading": "Result",
+        "body": "A house that breathes with the Konkan seasons and wears every monsoon more beautifully than the last."
+      }
+    ]
+  },
+  {
+    "slug": "assagao-arched-villa",
+    "number": "06",
+    "placeholder": true,
+    "title": "Casa Mehrab",
+    "type": "Villa",
+    "city": "Goa",
+    "year": "2024",
+    "area": "4,900 sq ft",
+    "scope": ["Interior architecture", "Custom dining", "Lighting design"],
+    "summary": "An arched dining and courtyard villa in North Goa where thick plastered walls frame lush tropical foliage like living paintings.",
+    "cover": {
+      "src": "/images/jaali-light.jpg",
+      "alt": "Goan villa dining room seen through a sunlit stone screen",
+      "brief": "Arched doorway and carved jaali light into plastered Goan dining hall",
+      "sample": true,
+      "tone": "tone3",
+      "focal": "center center"
+    },
+    "thumb": {
+      "src": "/images/jaali-light.jpg",
+      "alt": "Casa Mehrab thumbnail",
+      "brief": "Jaali shadows in North Goa villa",
+      "sample": true,
+      "tone": "tone3",
+      "focal": "center center"
+    },
+    "gallery": [
+      { "src": "/images/hero-arch.jpg", "alt": "Arched indoor-outdoor threshold", "brief": "Arched opening framing sunlit seating", "sample": true, "tone": "tone1" },
+      { "src": "/images/material-lime.jpg", "alt": "Breathable coastal lime plaster", "brief": "Chuna lime plaster texture", "sample": true, "tone": "tone3" },
+      { "src": "/images/material-sandstone.jpg", "alt": "Honed stone floor", "brief": "Cool stone underfoot in dining gallery", "sample": true, "tone": "tone2" },
+      { "alt": "Spun brass dining pendant", "brief": "Hand-spun brass pendant lamp above walnut table", "sample": false, "tone": "tone1" },
+      { "src": "/images/project-02.jpg", "alt": "Cane and timber dining chairs", "brief": "Woven cane chairs around dining table", "sample": true, "tone": "tone2" }
+    ],
+    "materials": ["lime-plaster", "sandstone", "walnut", "brass"],
+    "story": [
+      {
+        "heading": "Brief",
+        "body": "Bring quiet architectural discipline to a Goan villa surrounded by dense palms and laterite garden walls."
+      },
+      {
+        "heading": "Approach",
+        "body": "Deep-set arched openings frame views of the garden while keeping harsh tropical sun off the dining table."
+      },
+      {
+        "heading": "Result",
+        "body": "Cool, shadowed galleries by noon and luminous amber lantern light after dusk."
+      }
+    ]
+  },
+  {
+    "slug": "fort-kochi-heritage-hall",
+    "number": "07",
+    "placeholder": true,
+    "title": "Calvathy House",
+    "type": "Heritage renovation",
+    "city": "Kochi",
+    "year": "2024",
+    "area": "4,100 sq ft",
+    "scope": ["Adaptive reuse", "Timber restoration", "Contemporary furnishing"],
+    "summary": "A nineteenth-century Fort Kochi residence sensitively restored with original timber trusses, lime mortar and crisp ivory seating.",
+    "cover": {
+      "src": "/images/craft-hands.jpg",
+      "alt": "Restored Kochi heritage residence lime plaster finish",
+      "brief": "Restored heritage hall with hand-trowelled lime plaster and timber",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center 40%"
+    },
+    "thumb": {
+      "src": "/images/craft-hands.jpg",
+      "alt": "Calvathy House thumbnail",
+      "brief": "Restored Fort Kochi heritage lime craft",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center 40%"
+    },
+    "gallery": [
+      { "src": "/images/before-renovation.jpg", "alt": "Pre-restoration structural shell", "brief": "Initial structural survey before lime restoration", "sample": true, "tone": "tone3" },
+      { "src": "/images/craft-hands.jpg", "alt": "Traditional lime mortar application", "brief": "Artisan restoring lime-sand plaster", "sample": true, "tone": "tone2" },
+      { "src": "/images/material-terracotta.jpg", "alt": "Reclaimed clay tiles", "brief": "Hand-pressed terracotta floor border", "sample": true, "tone": "tone1" },
+      { "src": "/images/material-walnut.jpg", "alt": "Restored dark hardwood beam", "brief": "Oiled heritage timber joinery", "sample": true, "tone": "tone2" },
+      { "alt": "Contemporary linen lounge", "brief": "Low ivory seating beneath historic rafters", "sample": false, "tone": "tone3" }
+    ],
+    "materials": ["lime-plaster", "terracotta", "walnut", "handloom"],
+    "story": [
+      {
+        "heading": "Brief",
+        "body": "Restore a moisture-damaged heritage bungalow for contemporary living without erasing its centuries-old bones."
+      },
+      {
+        "heading": "Approach",
+        "body": "Cement patches were chiseled away so walls could breathe with slaked lime plaster; modern furniture sits quietly within the historic envelope."
+      },
+      {
+        "heading": "Result",
+        "body": "A living monument where antique rafters converse effortlessly with clean modern proportion."
+      }
+    ]
+  },
+  {
+    "slug": "jubilee-hills-atelier-flat",
+    "number": "08",
+    "placeholder": true,
+    "title": "Deccan Atelier",
+    "type": "Studio apartment",
+    "city": "Hyderabad",
+    "year": "2024",
+    "area": "1,680 sq ft",
+    "scope": ["Compact planning", "Built-in stone joinery", "Lighting"],
+    "summary": "An intimate collector's residence built around monolithic sandstone shelving, warm brass task lighting and a woven wool dhurrie.",
+    "cover": {
+      "src": "/images/hero-detail.jpg",
+      "alt": "Hyderabad studio apartment with sandstone plinth shelving and walnut joinery",
+      "brief": "Intimate studio apartment, sandstone plinth shelving and fluted walnut",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center center"
+    },
+    "thumb": {
+      "src": "/images/hero-detail.jpg",
+      "alt": "Deccan Atelier thumbnail",
+      "brief": "Hyderabad stone plinth studio residence",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center center"
+    },
+    "gallery": [
+      { "src": "/images/hero-detail.jpg", "alt": "Built-in stone and walnut shelf", "brief": "Monolithic sandstone and fluted walnut niche", "sample": true, "tone": "tone1" },
+      { "src": "/images/material-sandstone.jpg", "alt": "Deccan stone slab finish", "brief": "Honed stone slab macro", "sample": true, "tone": "tone2" },
+      { "alt": "Woven wool dhurrie", "brief": "Hand-knotted wool and cotton dhurrie texture", "sample": false, "tone": "tone3" },
+      { "alt": "Brass reading lamp", "brief": "Slender cast brass floor lamp in dusk light", "sample": false, "tone": "tone1" },
+      { "src": "/images/project-03.jpg", "alt": "Evening living study", "brief": "Quiet evening corner with fluted timber", "sample": true, "tone": "tone2" }
+    ],
+    "materials": ["sandstone", "walnut", "brass", "handloom"],
+    "story": [
+      {
+        "heading": "Brief",
+        "body": "Turn a single-level city flat into a library-like residence for a ceramicist and art collector."
+      },
+      {
+        "heading": "Approach",
+        "body": "Instead of loose storage cabinets, one continuous sandstone and walnut datum wraps the perimeter, displaying books and objects."
+      },
+      {
+        "heading": "Result",
+        "body": "Compact in footprint yet expansive in stillness, lit from low eye-level lamps after sunset."
+      }
+    ]
+  }
+]

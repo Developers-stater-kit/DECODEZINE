@@ -1,0 +1,60 @@
+{
+  "label": "III — The Courtyard · How we design",
+  "headlineBefore": "A house that ",
+  "headlineItalic": "builds",
+  "headlineAfter": " itself.",
+  "finalCaptionBefore": "…and then it is simply ",
+  "finalCaptionItalic": "home.",
+  "finalAsset": {
+    "src": "/images/courtyard-final.jpg",
+    "alt": "Completed sunlit contemporary Indian courtyard living room",
+    "brief": "Sunlit Indian courtyard house with octagonal columns, jaali light, linen sofa and brass urli",
+    "sample": true,
+    "tone": "tone1",
+    "focal": "center center"
+  },
+  "stages": [
+    {
+      "number": "01",
+      "title": "Plinth",
+      "line": "Every home begins as a plan on the ground.",
+      "start": 0,
+      "end": 0.15
+    },
+    {
+      "number": "02",
+      "title": "Walls & columns",
+      "line": "Proportion first: the rooms find their height.",
+      "start": 0.15,
+      "end": 0.32
+    },
+    {
+      "number": "03",
+      "title": "Arches & courtyard",
+      "line": "The house opens to the sky at its centre.",
+      "start": 0.32,
+      "end": 0.5
+    },
+    {
+      "number": "04",
+      "title": "Jaali & light",
+      "line": "The Indian sun, filtered and made gentle.",
+      "start": 0.5,
+      "end": 0.66
+    },
+    {
+      "number": "05",
+      "title": "Furniture & material",
+      "line": "Stone, walnut, lime and cloth, by hand.",
+      "start": 0.66,
+      "end": 0.84
+    },
+    {
+      "number": "06",
+      "title": "Into the room",
+      "line": "And then it is simply home.",
+      "start": 0.84,
+      "end": 1.01
+    }
+  ]
+}

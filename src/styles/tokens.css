@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Centralized Brand & Theme Token Store
+   Change any R G B triple here to update the entire CSS, Tailwind & 3D theme.
+   ========================================================================== */
+
+:root {
+  /* Day (Primary — Warm Ivory & Walnut) */
+  --ground: 245 240 231;
+  --surface: 237 228 214;
+  --raised: 228 217 200;
+  --ink: 41 39 37;
+  --display: 73 55 45;
+  --muted: 110 98 89;
+  --accent: 166 95 69;
+  --label: 98 107 80;
+  --line: 216 200 179;
+  --tone1: 216 200 179;
+  --tone2: 205 187 164;
+  --tone3: 228 215 196;
+  --deep: 41 39 37;
+  --thread: 73 55 45;
+  --burgundy: 112 45 61;
+  --cy-bg: 230 220 205;
+  --img-filter: none;
+  --lamp-opacity: 0;
+}
+
+html[data-theme='evening'] {
+  /* Evening (Designed Charcoal & Sandstone, not inverted) */
+  --ground: 41 39 37;
+  --surface: 52 46 41;
+  --raised: 73 55 45;
+  --ink: 245 240 231;
+  --display: 245 240 231;
+  --muted: 201 187 168;
+  --accent: 216 200 179;
+  --label: 168 176 146;
+  --line: 74 68 62;
+  --tone1: 73 55 45;
+  --tone2: 85 67 58;
+  --tone3: 62 58 53;
+  --deep: 31 29 27;
+  --thread: 216 200 179;
+  --burgundy: 112 45 61;
+  --cy-bg: 28 26 24;
+  --img-filter: brightness(0.9) saturate(0.94) sepia(0.06);
+  --lamp-opacity: 1;
+}

@@ -1,0 +1,285 @@
+{
+  "brand": {
+    "name": "DECODEZINE",
+    "monogram": "DZ",
+    "concept": "Contemporary India, Timeless Soul",
+    "tagline": "Modern luxury with an authentic Indian heart.",
+    "sampleNotice": "Template showcase — sample imagery & placeholder projects are shown for demonstration. Replace all assets and copy in src/data/ before studio launch.",
+    "projectNotice": "This page shows the project template with placeholder content. It is not a completed studio project."
+  },
+  "contact": {
+    "email": "studio@decodezine.in",
+    "phone": "+91 98200 00000",
+    "city": "Mumbai · Bengaluru · Jaipur",
+    "address": "14, Heritage Courtyard Lane, Kala Ghoda, Mumbai 400001",
+    "hours": "Tuesday to Saturday, 10:30 – 18:30 IST",
+    "formEndpoint": "",
+    "socials": [
+      { "label": "Instagram", "href": "https://instagram.com" },
+      { "label": "Pinterest", "href": "https://pinterest.com" },
+      { "label": "Architectural Digest", "href": "#" },
+      { "label": "LinkedIn", "href": "https://linkedin.com" }
+    ]
+  },
+  "nav": [
+    { "label": "Work", "href": "/work/" },
+    { "label": "Approach", "href": "/#courtyard" },
+    { "label": "Services", "href": "/#practice" },
+    { "label": "Studio", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "chapters": [
+    { "id": "threshold", "roman": "I", "name": "Threshold", "label": "I — Threshold" },
+    { "id": "rooms", "roman": "II", "name": "The Rooms", "label": "II — The Rooms" },
+    { "id": "courtyard", "roman": "III", "name": "The Courtyard", "label": "III — The Courtyard" },
+    { "id": "practice", "roman": "IV", "name": "The Practice", "label": "IV — The Practice" },
+    { "id": "materials", "roman": "V", "name": "Materials & Hands", "label": "V — Materials & Hands" },
+    { "id": "conversation", "roman": "VI", "name": "Conversation", "label": "VI — Conversation" }
+  ],
+  "hero": {
+    "label": "I — Threshold · Interior design & decoration, India",
+    "lines": [
+      { "text": "Contemporary" },
+      { "text": "India," },
+      { "text": "timeless soul.", "italicWord": "timeless" }
+    ],
+    "intro": "We design quiet, sunlit residences shaped by Indian stone, oiled walnut, hand-trowelled lime and craft meant to age with the family inside.",
+    "primaryCta": "Explore the work",
+    "secondaryCta": "How we design",
+    "caption": "Fig. I — Living room",
+    "archAsset": {
+      "src": "/images/hero-arch.jpg",
+      "alt": "Warm contemporary Indian living room with lime plaster, sandstone floor and walnut seating",
+      "brief": "Sunlit living room, lime walls, sandstone floor, low walnut sofa, arched doorway",
+      "sample": true,
+      "tone": "tone1",
+      "focal": "center 48%"
+    },
+    "detailAsset": {
+      "src": "/images/hero-detail.jpg",
+      "alt": "Macro architectural detail of honed Indian sandstone and fluted walnut joinery",
+      "brief": "Honed sandstone ledge meeting fluted dark walnut joinery in raking light",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center center"
+    }
+  },
+  "statement": {
+    "chips": [
+      {
+        "src": "/images/craft-hands.jpg",
+        "alt": "Artisan hands shaping lime plaster",
+        "brief": "Artisan hands finishing warm lime plaster",
+        "sample": true,
+        "tone": "tone2",
+        "focal": "center center"
+      },
+      {
+        "src": "/images/hero-detail.jpg",
+        "alt": "Sandstone and walnut architectural joinery",
+        "brief": "Honed stone and fluted walnut detail",
+        "sample": true,
+        "tone": "tone1",
+        "focal": "center center"
+      },
+      {
+        "src": "/images/jaali-light.jpg",
+        "alt": "Sunlight filtered through carved sandstone jaali",
+        "brief": "Afternoon sun through carved stone jaali",
+        "sample": true,
+        "tone": "tone3",
+        "focal": "center center"
+      }
+    ]
+  },
+  "bentoExtras": {
+    "brassDetail": {
+      "src": "/images/material-walnut.jpg",
+      "alt": "Oiled dark walnut joinery macro detail",
+      "brief": "Oiled dark walnut joinery with chamfered mortise seam",
+      "sample": true,
+      "tone": "tone2",
+      "focal": "center center"
+    },
+    "textileDetail": {
+      "src": "/images/jaali-light.jpg",
+      "alt": "Afternoon sunlight filtered through carved sandstone jaali",
+      "brief": "Afternoon sun through carved stone jaali lattice",
+      "sample": true,
+      "tone": "tone3",
+      "focal": "center center"
+    }
+  },
+  "materialsSection": {
+    "label": "V — Materials & Hands · Craftsmanship",
+    "headlineLines": ["Made by", "hand."],
+    "intro": "Every room begins at a quarry, a timber yard or a loom. We choose materials that grow quieter and richer under bare feet and decades of monsoon light.",
+    "collage": {
+      "hands": {
+        "src": "/images/craft-hands.jpg",
+        "alt": "Indian craftsperson shaping warm ivory lime plaster with a steel trowel",
+        "brief": "Fig. V.1 — Hands trowelling lime plaster",
+        "sample": true,
+        "tone": "tone2",
+        "focal": "center center"
+      },
+      "sandstone": {
+        "src": "/images/material-sandstone.jpg",
+        "alt": "Honed beige Indian sandstone slab sample",
+        "brief": "Fig. V.2 — Honed sandstone sample",
+        "sample": true,
+        "tone": "tone1",
+        "focal": "center center"
+      },
+      "jaali": {
+        "src": "/images/jaali-light.jpg",
+        "alt": "Geometric sunlight filtered through sandstone jaali lattice",
+        "brief": "Fig. V.3 — Jaali afternoon shadow",
+        "sample": true,
+        "tone": "tone3",
+        "focal": "center center"
+      },
+      "handloom": {
+        "src": "/images/material-lime.jpg",
+        "alt": "Hand-trowelled ivory lime finish sample",
+        "brief": "Fig. V.4 — Hand-trowelled lime finish",
+        "sample": true,
+        "tone": "tone2",
+        "focal": "center center"
+      }
+    },
+    "beforeAfter": {
+      "label": "Transformation · Before & After",
+      "heading": "From bare slab to lived-in quiet.",
+      "body": "Drag across the frame to compare a raw apartment shell with the finished lime-plaster and sandstone living room.",
+      "before": {
+        "src": "/images/before-renovation.jpg",
+        "alt": "Unfinished bare concrete and brick shell of an Indian apartment before renovation",
+        "brief": "Raw concrete shell before interior work",
+        "sample": true,
+        "tone": "tone3",
+        "focal": "center 55%"
+      },
+      "after": {
+        "src": "/images/project-03.jpg",
+        "alt": "Completed warm contemporary Indian living room with fluted walnut walls, olive sofa and travertine plinth",
+        "brief": "Completed living room with fluted walnut panelling, travertine plinth and olive linen sofa",
+        "sample": true,
+        "tone": "tone1",
+        "focal": "center 68%"
+      }
+    }
+  },
+  "conversation": {
+    "label": "VI — Conversation · The studio",
+    "founderName": "Meowshari",
+    "founderRole": "Principal Architect & Creative Director",
+    "quote": "A home should hold the stillness of morning stone and the warmth of evening oil lamps — never louder than the life lived inside it.",
+    "bio": "Founded as a residential practice devoted to slow craft, natural climate response and bespoke Indian furniture, the studio takes on eight private commissions each year across India.",
+    "founderAsset": {
+      "src": "/images/download.jpg",
+      "alt": "Portrait of studio founder Meowshari in beret and glasses",
+      "brief": "Founder portrait in arch frame",
+      "sample": false,
+      "tone": "tone2",
+      "focal": "center 22%"
+    },
+    "consultTitle": "Begin with a conversation.",
+    "consultBody": "Share a brief note about your home, city and timeline. Every commission begins with a unhurried first meeting."
+  },
+  "about": {
+    "headline": {
+      "before": "Modern luxury, an ",
+      "italic": "Indian",
+      "after": " heart."
+    },
+    "story": [
+      "We work at the quiet intersection of architectural proportion and regional craft. Rather than importing a generic global aesthetic, we begin with how light enters a room at four in the afternoon, how monsoon air moves across a veranda, and how natural stone feels underfoot.",
+      "Our studio pairs interior architecture with custom furniture making, collaborating closely with stone carvers in Rajasthan, lime-plaster artisans, weavers and joiners so each residence carries objects made specifically for its light."
+    ],
+    "collage": [
+      {
+        "src": "/images/craft-hands.jpg",
+        "alt": "Artisan hands applying lime plaster",
+        "brief": "Artisan hands at work on site",
+        "sample": true,
+        "tone": "tone1",
+        "focal": "center center"
+      },
+      {
+        "src": "/images/jaali-light.jpg",
+        "alt": "Carved stone jaali filtering afternoon sun",
+        "brief": "Jaali screen and lime wall shadow study",
+        "sample": true,
+        "tone": "tone2",
+        "focal": "center center"
+      }
+    ],
+    "pillars": [
+      {
+        "title": "Rooted",
+        "body": "Spaces calibrated to Indian climate, orientation, monsoon humidity and natural cross-ventilation before a single finish is chosen."
+      },
+      {
+        "title": "Restrained",
+        "body": "Generous negative space, quiet transitions between rooms and an edit that stops before decoration becomes noise."
+      },
+      {
+        "title": "Handmade",
+        "body": "Bespoke joinery, hand-trowelled lime walls, carved stone plinths and small-batch textiles made by named craftspeople."
+      }
+    ],
+    "processTitle": "Five rooms of a process",
+    "process": [
+      {
+        "roman": "I",
+        "title": "Conversation",
+        "body": "Walking the site or drawings together to understand daily rituals, light and family rhythm."
+      },
+      {
+        "roman": "II",
+        "title": "Plan",
+        "body": "Reworking partitions, sightlines and thresholds so movement feels unhurried and natural."
+      },
+      {
+        "roman": "III",
+        "title": "Design",
+        "body": "Elevations, material boards, lighting scenes and bespoke furniture drawings."
+      },
+      {
+        "roman": "IV",
+        "title": "Make",
+        "body": "Site execution alongside stone masons, joiners, plasterers and textile ateliers."
+      },
+      {
+        "roman": "V",
+        "title": "Live",
+        "body": "Placing books, brass vessels, art and linen so the home feels settled from day one."
+      }
+    ]
+  },
+  "contactPage": {
+    "headline": {
+      "before": "Tell us about your ",
+      "italic": "home."
+    },
+    "intro": "We accept a small number of residential commissions each year across Mumbai, Bengaluru, Delhi NCR, Jaipur, Alibaug and Goa.",
+    "nextSteps": [
+      {
+        "number": "01",
+        "title": "Initial note",
+        "body": "Share floor plans, city and target timeline so we can review scope and studio availability."
+      },
+      {
+        "number": "02",
+        "title": "Studio conversation",
+        "body": "A 45-minute call or studio meeting to discuss architectural direction, budget and deliverables."
+      },
+      {
+        "number": "03",
+        "title": "Site walk & proposal",
+        "body": "We walk the residence together and present a clear phased fee and schedule."
+      }
+    ]
+  }
+}
