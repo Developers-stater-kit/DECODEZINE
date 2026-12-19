@@ -4,6 +4,11 @@
    ========================================================================== */
 
 :root {
+  /* Warm Beige & Bronze Accents (shared semantic palette) */
+  --beige-light: 254 234 202; /* #FEEACA */
+  --beige-mid: 187 154 108;   /* #BB9A6C */
+  --beige-deep: 157 115 66;   /* #9D7342 */
+
   /* Day (Primary — Warm Ivory & Walnut) */
   --ground: 245 240 231;
   --surface: 237 228 214;
@@ -11,14 +16,14 @@
   --ink: 41 39 37;
   --display: 73 55 45;
   --muted: 110 98 89;
-  --accent: 166 95 69;
+  --accent: 157 115 66;
   --label: 98 107 80;
   --line: 216 200 179;
   --tone1: 216 200 179;
   --tone2: 205 187 164;
   --tone3: 228 215 196;
   --deep: 41 39 37;
-  --thread: 73 55 45;
+  --thread: 157 115 66;
   --burgundy: 112 45 61;
   --cy-bg: 230 220 205;
   --img-filter: none;
@@ -26,23 +31,23 @@
 }
 
 html[data-theme='evening'] {
-  /* Evening (Designed Charcoal & Sandstone, not inverted) */
+  /* Evening (Designed Charcoal & Warm Beige/Bronze, not inverted) */
   --ground: 41 39 37;
   --surface: 52 46 41;
   --raised: 73 55 45;
   --ink: 245 240 231;
-  --display: 245 240 231;
+  --display: 254 234 202;
   --muted: 201 187 168;
-  --accent: 216 200 179;
+  --accent: 187 154 108;
   --label: 168 176 146;
-  --line: 74 68 62;
+  --line: 82 72 62;
   --tone1: 73 55 45;
   --tone2: 85 67 58;
   --tone3: 62 58 53;
   --deep: 31 29 27;
-  --thread: 216 200 179;
+  --thread: 187 154 108;
   --burgundy: 112 45 61;
   --cy-bg: 28 26 24;
-  --img-filter: brightness(0.9) saturate(0.94) sepia(0.06);
+  --img-filter: brightness(0.92) saturate(0.96) sepia(0.06);
   --lamp-opacity: 1;
 }

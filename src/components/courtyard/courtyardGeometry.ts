@@ -45,8 +45,12 @@ export function createBackWallGeometry(): THREE.ExtrudeGeometry {
     shape.holes.push(hole);
   });
 
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.34, bevelEnabled: false });
-  geo.translate(0, 0, -0.17);
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.42,
+    bevelEnabled: false,
+    curveSegments: 20,
+  });
+  geo.translate(0, 0, -0.21);
   return geo;
 }
 
@@ -78,8 +82,12 @@ export function createLeftWallGeometry(): THREE.ExtrudeGeometry {
   door.lineTo(dx - dr, 0);
   shape.holes.push(door);
 
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.34, bevelEnabled: false });
-  geo.translate(0, 0, -0.17);
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.42,
+    bevelEnabled: false,
+    curveSegments: 20,
+  });
+  geo.translate(0, 0, -0.21);
   return geo;
 }
 
@@ -98,7 +106,7 @@ export function getColumnPositions(): Array<[number, number]> {
 }
 
 export function createColumnGeometry(): THREE.CylinderGeometry {
-  return new THREE.CylinderGeometry(0.15, 0.19, WALL_HEIGHT - 0.18, 8);
+  return new THREE.CylinderGeometry(0.14, 0.18, WALL_HEIGHT - 0.38, 18);
 }
 
 export function getJaaliBarTransforms(step: number): Array<{

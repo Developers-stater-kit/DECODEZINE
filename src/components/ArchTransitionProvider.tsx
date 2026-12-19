@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { ensureGsap, gsap, MOTION, prefersReducedMotion } from '@/lib/gsap';
+import { ensureGsap, gsap, MOTION, prefersReducedMotion, ScrollTrigger } from '@/lib/gsap';
 
 interface ArchTransitionContextValue {
   go: (href: string, fromElement?: HTMLElement | null) => void;
@@ -21,6 +21,12 @@ export function ArchTransitionProvider({ children }: { children: React.ReactNode
 
   useEffect(() => {
     ensureGsap();
+    return () => {
+      if (fallbackTimerRef.current) {
+        window.clearTimeout(fallbackTimerRef.current);
+        fallbackTimerRef.current = null;
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -32,14 +38,19 @@ export function ArchTransitionProvider({ children }: { children: React.ReactNode
       fallbackTimerRef.current = null;
     }
     window.scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     gsap.to(overlay, {
       opacity: 0,
-      duration: 0.7,
-      delay: 0.15,
+      duration: 0.65,
+      delay: 0.12,
       ease: MOTION.settle,
       onComplete: () => {
         overlay.style.display = 'none';
         overlay.style.opacity = '1';
+        overlay.style.clipPath = '';
         activeTransitionRef.current = false;
       },
     });
@@ -59,7 +70,17 @@ export function ArchTransitionProvider({ children }: { children: React.ReactNode
       ensureGsap();
       const overlay = overlayRef.current;
       const rect = fromElement.getBoundingClientRect();
-      const startRadius = `${Math.round(rect.width / 2)}px ${Math.round(rect.width / 2)}px 0 0`;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const top = Math.max(0, Math.round(rect.top));
+      const right = Math.max(0, Math.round(vw - rect.right));
+      const bottom = Math.max(0, Math.round(vh - rect.bottom));
+      const left = Math.max(0, Math.round(rect.left));
+      const r = Math.round(rect.width / 2);
+
+      // GPU-composited clip-path transition (zero layout thrashing)
+      const startClip = `inset(${top}px ${right}px ${bottom}px ${left}px round ${r}px ${r}px 0px 0px)`;
+      const endClip = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)';
 
       activeTransitionRef.current = true;
       router.prefetch(normalizedTarget);
@@ -67,11 +88,7 @@ export function ArchTransitionProvider({ children }: { children: React.ReactNode
       gsap.set(overlay, {
         display: 'block',
         opacity: 1,
-        top: rect.top,
-        left: rect.left,
-        width: rect.width,
-        height: rect.height,
-        borderRadius: startRadius,
+        clipPath: startClip,
       });
 
       if (fallbackTimerRef.current) window.clearTimeout(fallbackTimerRef.current);
@@ -79,17 +96,14 @@ export function ArchTransitionProvider({ children }: { children: React.ReactNode
         if (overlayRef.current && activeTransitionRef.current) {
           overlayRef.current.style.display = 'none';
           overlayRef.current.style.opacity = '1';
+          overlayRef.current.style.clipPath = '';
           activeTransitionRef.current = false;
         }
       }, 4500);
 
       gsap.to(overlay, {
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        borderRadius: '0px 0px 0 0',
-        duration: 1.1,
+        clipPath: endClip,
+        duration: 0.95,
         ease: MOTION.reveal,
         onComplete: () => {
           router.push(normalizedTarget);
@@ -105,7 +119,7 @@ export function ArchTransitionProvider({ children }: { children: React.ReactNode
       <div
         ref={overlayRef}
         aria-hidden="true"
-        className="fixed z-[90] hidden bg-tone1 pointer-events-none"
+        className="pointer-events-none fixed inset-0 z-[95] hidden bg-tone1 will-change-[clip-path,opacity]"
       />
     </ArchTransitionContext.Provider>
   );

@@ -66,9 +66,10 @@ export function StatementBand() {
             duration: 1,
             stagger: 0.12,
             ease: MOTION.settle,
+            clearProps: 'transform',
             scrollTrigger: {
               trigger: root,
-              start: 'top 70%',
+              start: 'top 72%',
               once: true,
             },
           },
@@ -88,28 +89,61 @@ export function StatementBand() {
       <div
         ref={containerRef}
         className="mx-auto max-w-5xl text-center font-display text-display"
-        style={{ fontSize: 'clamp(32px, 5.2vw, 68px)', lineHeight: 1.2 }}
+        style={{ fontSize: 'clamp(30px, 4.5vw, 60px)', lineHeight: 1.26 }}
       >
         <WordGroup text="We design homes " />
-        <span
-          data-statement-chip
-          className="mx-1.5 inline-block h-[1em] w-[1.9em] translate-y-[0.14em] overflow-hidden rounded-full align-baseline"
-        >
-          <Photo asset={pillChip} compact tag={false} className="h-full w-full" />
+        <span className="statement-chip-slot top-[0.14em] mx-1.5 h-[1em] w-[1.9em]">
+          <span data-statement-chip className="block h-full w-full">
+            <span
+              data-cursor="expand"
+              tabIndex={0}
+              className="statement-chip-frame rounded-full"
+            >
+              <Photo
+                asset={pillChip}
+                compact
+                tag={false}
+                className="h-full w-full"
+                imgClassName="statement-chip-img"
+              />
+            </span>
+          </span>
         </span>
         <WordGroup text=" that carry the warmth of Indian craft " />
-        <span
-          data-statement-chip
-          className="mx-1.5 inline-block h-[1em] w-[1.3em] translate-y-[0.14em] overflow-hidden rounded-sm align-baseline"
-        >
-          <Photo asset={squareChip} compact tag={false} className="h-full w-full" />
+        <span className="statement-chip-slot top-[0.14em] mx-1.5 h-[1em] w-[1.3em]">
+          <span data-statement-chip className="block h-full w-full">
+            <span
+              data-cursor="expand"
+              tabIndex={0}
+              className="statement-chip-frame statement-chip-square"
+            >
+              <Photo
+                asset={squareChip}
+                compact
+                tag={false}
+                className="h-full w-full"
+                imgClassName="statement-chip-img"
+              />
+            </span>
+          </span>
         </span>
         <WordGroup text=" and the quiet of modern space " />
-        <span
-          data-statement-chip
-          className="mx-1.5 inline-block h-[1.3em] w-[0.95em] translate-y-[0.2em] overflow-hidden arch-crop align-baseline"
-        >
-          <Photo asset={archChip} arch compact tag={false} className="h-full w-full" />
+        <span className="statement-chip-slot top-[0.2em] mx-1.5 h-[1.3em] w-[0.95em]">
+          <span data-statement-chip className="block h-full w-full">
+            <span
+              data-cursor="expand"
+              tabIndex={0}
+              className="statement-chip-frame statement-chip-arch"
+            >
+              <Photo
+                asset={archChip}
+                compact
+                tag={false}
+                className="h-full w-full"
+                imgClassName="statement-chip-img"
+              />
+            </span>
+          </span>
         </span>
         <WordGroup text=" designed to be lived in for decades." />
       </div>

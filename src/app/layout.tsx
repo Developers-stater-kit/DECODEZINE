@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
-import '@fontsource/cormorant-garamond/400.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/400-italic.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/manrope/400.css';
-import '@fontsource/manrope/500.css';
-import '@fontsource/manrope/600.css';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/500-italic.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
 import './globals.css';
 
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { ArchTransitionProvider } from '@/components/ArchTransitionProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { ScrollRail } from '@/components/ScrollRail';
+import { AmbientCursor } from '@/components/AmbientCursor';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { siteData } from '@/utils/data-content';
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ArchTransitionProvider>
             <SmoothScroll />
             <ScrollRail />
+            <AmbientCursor />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-display focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-[0.18em] focus:text-ground"

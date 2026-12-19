@@ -22,11 +22,14 @@ const config: Config = {
         deep: rgb('deep'),
         thread: rgb('thread'),
         burgundy: rgb('burgundy'),
+        'beige-light': rgb('beige-light'),
+        'beige-mid': rgb('beige-mid'),
+        'beige-deep': rgb('beige-deep'),
         'cy-bg': rgb('cy-bg'),
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Newsreader"', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       transitionTimingFunction: {
         settle: 'cubic-bezier(0.22, 1, 0.36, 1)',

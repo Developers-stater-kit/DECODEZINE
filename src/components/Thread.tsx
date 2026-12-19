@@ -15,6 +15,7 @@ export function Thread({ containerRef }: { containerRef: React.RefObject<HTMLDiv
   const [nodes, setNodes] = useState<NodePos[]>([]);
   const [reachedCount, setReachedCount] = useState(1);
   const fillRef = useRef<HTMLDivElement>(null);
+  const containerTopRef = useRef(0);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -22,6 +23,7 @@ export function Thread({ containerRef }: { containerRef: React.RefObject<HTMLDiv
 
     const measure = () => {
       const containerTop = container.getBoundingClientRect().top + window.scrollY;
+      containerTopRef.current = containerTop;
       const sections = Array.from(container.querySelectorAll<HTMLElement>('[data-chapter]'));
       const measured: NodePos[] = sections.map((sec, idx) => {
         const id = sec.dataset.chapter ?? '';
@@ -55,9 +57,7 @@ export function Thread({ containerRef }: { containerRef: React.RefObject<HTMLDiv
     if (nodes.length < 2) return;
 
     const updateProgress = () => {
-      const container = containerRef.current;
-      if (!container) return;
-      const containerTop = container.getBoundingClientRect().top + window.scrollY;
+      const containerTop = containerTopRef.current;
       const first = containerTop + nodes[0].top;
       const last = containerTop + nodes[nodes.length - 1].top;
       const currentY = window.scrollY + window.innerHeight * 0.55;
@@ -71,7 +71,8 @@ export function Thread({ containerRef }: { containerRef: React.RefObject<HTMLDiv
       for (const node of nodes) {
         if (currentY >= containerTop + node.top) count += 1;
       }
-      setReachedCount(Math.max(1, count));
+      const nextCount = Math.max(1, count);
+      setReachedCount((prev) => (prev === nextCount ? prev : nextCount));
     };
 
     updateProgress();

@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import type { Project } from '@/types/content';
 import { Photo } from '@/components/Photo';
 import { Lines } from '@/components/Lines';
-import { OrbitIndexSidebar } from '@/components/home/OrbitIndexSidebar';
 import { useArchTransition } from '@/components/ArchTransitionProvider';
 import { ensureGsap, gsap, MOTION, prefersReducedMotion, useGSAP } from '@/lib/gsap';
 
@@ -12,8 +12,9 @@ interface OrbitDesktopProps {
   projects: Project[];
 }
 
-function shortestStepAngle(currentRot: number, targetIndex: number): number {
-  const targetMod = 90 - targetIndex * 45;
+function shortestStepAngle(currentRot: number, targetIndex: number, total: number): number {
+  const step = 360 / total;
+  const targetMod = 90 - targetIndex * step;
   const delta = ((((targetMod - currentRot) % 360) + 540) % 360) - 180;
   return currentRot + delta;
 }
@@ -21,6 +22,8 @@ function shortestStepAngle(currentRot: number, targetIndex: number): number {
 export function OrbitDesktop({ projects }: OrbitDesktopProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const orbitSvgRef = useRef<SVGSVGElement>(null);
+  const ellipseRef = useRef<SVGEllipseElement>(null);
   const featuredArchRef = useRef<HTMLButtonElement>(null);
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rotRef = useRef({ value: 90 });
@@ -40,44 +43,57 @@ export function OrbitDesktop({ projects }: OrbitDesktopProps) {
   const [ghostIndex, setGhostIndex] = useState<number | null>(null);
   const { go } = useArchTransition();
 
+  const total = projects.length;
+  const stepDeg = 360 / total;
+
   const applyRingTransforms = useCallback(() => {
     const stage = stageRef.current;
     if (!stage) return;
     const w = stage.clientWidth;
     const h = stage.clientHeight;
-    const rx = w * 0.42;
-    const ry = h * 0.36;
+    const rx = Math.min(w * 0.43, 560);
+    const ry = Math.min(h * 0.34, 210);
     const cx = w / 2;
-    const cy = h * 0.48;
+    const cy = h * 0.5;
     const rot = rotRef.current.value;
+
+    // Keep SVG orbital ring crisp & non-stretched at every viewport width
+    if (orbitSvgRef.current && ellipseRef.current) {
+      orbitSvgRef.current.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      ellipseRef.current.setAttribute('cx', String(cx));
+      ellipseRef.current.setAttribute('cy', String(cy));
+      ellipseRef.current.setAttribute('rx', String(rx));
+      ellipseRef.current.setAttribute('ry', String(ry));
+    }
 
     thumbRefs.current.forEach((btn, i) => {
       if (!btn) return;
-      const rad = ((i * 45 + rot) * Math.PI) / 180;
+      const rad = ((i * stepDeg + rot) * Math.PI) / 180;
       const x = cx + Math.cos(rad) * rx;
       const y = cy + Math.sin(rad) * ry;
+      // Depth factor: 0 (far back) -> 1 (front center)
       const d = (Math.sin(rad) + 1) / 2;
-      const scale = 0.58 + 0.42 * d;
+      const scale = 0.58 + 0.48 * Math.pow(d, 0.92);
       const zIndex = Math.round(d < 0.5 ? d * 90 : 110 + d * 90);
-      // Dissolve duplicate front thumbnail softly into the center featured arch
-      const frontFade = d > 0.88 ? Math.max(0, 1 - (d - 0.88) / 0.1) : 1;
+      // Dissolve duplicate front thumbnail seamlessly behind the featured center arch
+      const frontFade = d > 0.87 ? Math.max(0, 1 - (d - 0.87) / 0.11) : 1;
 
       btn.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
       btn.style.zIndex = String(zIndex);
       btn.style.pointerEvents = frontFade < 0.15 ? 'none' : 'auto';
 
       const media = btn.querySelector<HTMLElement>('[data-thumb-media]');
-      const label = btn.querySelector<HTMLElement>('[data-thumb-label]');
-      if (media) media.style.opacity = String((0.42 + 0.58 * d) * frontFade);
-      if (label) label.style.opacity = String(Math.max(0, (d - 0.55) / 0.45) * frontFade);
+      if (media) {
+        media.style.opacity = String((0.38 + 0.62 * d) * frontFade);
+      }
     });
-  }, []);
+  }, [stepDeg]);
 
   const goTo = useCallback(
-    (index: number, duration = 1.4) => {
-      const normalized = ((index % projects.length) + projects.length) % projects.length;
+    (index: number, duration = 1.25) => {
+      const normalized = ((index % total) + total) % total;
       setActiveIndex(normalized);
-      const target = shortestStepAngle(rotRef.current.value, normalized);
+      const target = shortestStepAngle(rotRef.current.value, normalized, total);
 
       if (prefersReducedMotion()) {
         rotRef.current.value = target;
@@ -97,7 +113,7 @@ export function OrbitDesktop({ projects }: OrbitDesktopProps) {
         },
       });
     },
-    [applyRingTransforms, projects.length],
+    [applyRingTransforms, total],
   );
 
   useEffect(() => {
@@ -119,26 +135,26 @@ export function OrbitDesktop({ projects }: OrbitDesktopProps) {
           trigger: section,
           pin: true,
           start: 'top top',
-          end: '+=320%',
-          scrub: 1,
+          end: '+=290%',
+          scrub: 0.9,
           snap: {
-            snapTo: 1 / (projects.length - 1),
-            duration: { min: 0.25, max: 0.65 },
-            delay: 0.1,
+            snapTo: 1 / (total - 1),
+            duration: { min: 0.25, max: 0.6 },
+            delay: 0.08,
             ease: MOTION.settle,
           },
         },
       });
 
       tl.to(scrollProxy, {
-        rot: 90 - (projects.length - 1) * 45,
+        rot: 90 - (total - 1) * stepDeg,
         ease: 'none',
         onUpdate: () => {
           if (dragRef.current.active || manualOverrideRef.current) return;
           rotRef.current.value = scrollProxy.rot;
           applyRingTransforms();
-          const nearest = Math.round((90 - scrollProxy.rot) / 45);
-          const idx = ((nearest % projects.length) + projects.length) % projects.length;
+          const nearest = Math.round((90 - scrollProxy.rot) / stepDeg);
+          const idx = ((nearest % total) + total) % total;
           setActiveIndex((prev) => (prev === idx ? prev : idx));
         },
       });
@@ -147,10 +163,10 @@ export function OrbitDesktop({ projects }: OrbitDesktopProps) {
       if (thumbs.length) {
         gsap.from(thumbs, {
           opacity: 0,
-          duration: 0.9,
-          stagger: 0.06,
+          duration: 0.85,
+          stagger: 0.05,
           ease: MOTION.settle,
-          scrollTrigger: { trigger: section, start: 'top 70%', once: true },
+          scrollTrigger: { trigger: section, start: 'top 72%', once: true },
         });
       }
 
@@ -174,7 +190,7 @@ export function OrbitDesktop({ projects }: OrbitDesktopProps) {
       d.lastX = e.clientX;
       d.lastT = now;
 
-      rotRef.current.value = d.startRot - dx * 0.25;
+      rotRef.current.value = d.startRot - dx * 0.22;
       applyRingTransforms();
     };
 
@@ -184,14 +200,14 @@ export function OrbitDesktop({ projects }: OrbitDesktopProps) {
       d.active = false;
       if (d.moved) suppressClickUntil.current = performance.now() + 60;
 
-      const fling = Math.max(-90, Math.min(90, d.velocity * 260));
-      const nearestStep = Math.round((90 - (rotRef.current.value - fling)) / 45);
-      setActiveIndex(((nearestStep % projects.length) + projects.length) % projects.length);
+      const fling = Math.max(-90, Math.min(90, d.velocity * 240));
+      const nearestStep = Math.round((90 - (rotRef.current.value - fling)) / stepDeg);
+      setActiveIndex(((nearestStep % total) + total) % total);
 
       manualOverrideRef.current = true;
       gsap.to(rotRef.current, {
-        value: 90 - nearestStep * 45,
-        duration: 0.9,
+        value: 90 - nearestStep * stepDeg,
+        duration: 0.85,
         ease: MOTION.settle,
         onUpdate: applyRingTransforms,
         onComplete: () => {
@@ -206,7 +222,7 @@ export function OrbitDesktop({ projects }: OrbitDesktopProps) {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
     };
-  }, [applyRingTransforms, projects.length]);
+  }, [applyRingTransforms, stepDeg, total]);
 
   const activeProject = projects[activeIndex];
 
@@ -217,168 +233,207 @@ export function OrbitDesktop({ projects }: OrbitDesktopProps) {
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') {
           e.preventDefault();
-          goTo(activeIndex + 1, 1.1);
+          goTo(activeIndex + 1, 1.05);
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          goTo(activeIndex - 1, 1.1);
+          goTo(activeIndex - 1, 1.05);
         }
       }}
       aria-label="Rooms in orbit — selected projects"
-      className="relative hidden lg:flex h-[100svh] min-h-[560px] max-h-[1040px] flex-col justify-between overflow-hidden bg-surface pb-5 pt-[82px] xl:pt-[96px] theme-transition focus-visible:outline-offset-[-4px]"
+      className="relative hidden lg:flex h-[100svh] min-h-[600px] max-h-[1040px] flex-col justify-between overflow-hidden bg-surface pb-6 pt-[84px] xl:pt-[96px] theme-transition focus-visible:outline-offset-[-4px]"
     >
       <div
         aria-hidden="true"
-        className="thread-x pointer-events-none absolute inset-y-0 z-10 w-[1px] bg-thread/30"
+        className="thread-x pointer-events-none absolute inset-y-0 z-10 w-[1px] bg-thread/25"
       />
 
-      <div className="mx-auto flex w-full max-w-site shrink-0 items-end justify-between px-14">
+      {/* Quiet top bar */}
+      <div className="mx-auto flex w-full max-w-site shrink-0 items-end justify-between px-10 xl:px-14">
         <div>
-          <p className="text-label mb-1">II — The Rooms · Selected work</p>
+          <p className="text-label mb-1">II · Selected work</p>
           <Lines
             as="h2"
             lines={[{ text: 'Rooms, in orbit.', italicWord: 'in orbit.' }]}
-            className="text-[clamp(36px,4.2vw,74px)]"
+            className="text-[clamp(34px,3.6vw,58px)]"
           />
         </div>
-        <p className="text-caption">Drag, scroll or use ← → to turn the ring</p>
+
+        <Link
+          href="/work/"
+          className="nav-link-underline text-[11px] font-medium uppercase tracking-[0.14em] text-display"
+        >
+          All work →
+        </Link>
       </div>
 
-      <div className="mx-auto grid w-full max-w-site min-h-0 flex-1 grid-cols-12 items-center gap-6 px-14 py-2">
-        <OrbitIndexSidebar
-          projects={projects}
-          activeIndex={activeIndex}
-          onSelect={(idx) => goTo(idx)}
-          onHover={setGhostIndex}
+      {/* Full-width uncluttered orbit stage */}
+      <div
+        ref={stageRef}
+        onPointerDown={(e) => {
+          if ((e.target as HTMLElement).closest('button[data-featured-trigger]')) return;
+          gsap.killTweensOf(rotRef.current);
+          manualOverrideRef.current = true;
+          dragRef.current = {
+            active: true,
+            startX: e.clientX,
+            startRot: rotRef.current.value,
+            lastX: e.clientX,
+            lastT: performance.now(),
+            velocity: 0,
+            moved: false,
+          };
+        }}
+        className="relative mx-auto w-full max-w-site min-h-[300px] flex-1 cursor-grab select-none active:cursor-grabbing"
+      >
+        {/* Subtle center atmospheric glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[72%] w-[46%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[var(--lamp-opacity)]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgb(var(--beige-light) / 0.1), rgb(var(--beige-mid) / 0.03) 55%, transparent 100%)',
+          }}
         />
 
-        <div
-          ref={stageRef}
-          onPointerDown={(e) => {
-            if ((e.target as HTMLElement).closest('button[data-featured-trigger]')) return;
-            gsap.killTweensOf(rotRef.current);
-            manualOverrideRef.current = true;
-            dragRef.current = {
-              active: true,
-              startX: e.clientX,
-              startRot: rotRef.current.value,
-              lastX: e.clientX,
-              lastT: performance.now(),
-              velocity: 0,
-              moved: false,
-            };
-          }}
-          className="relative col-span-9 h-full min-h-[240px] cursor-grab select-none active:cursor-grabbing"
+        {/* Crisp orbital ellipse path (pixel-synced viewBox) */}
+        <svg
+          ref={orbitSvgRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full text-thread/25"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1000 600"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full text-line"
+          <ellipse
+            ref={ellipseRef}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="4 8"
+          />
+        </svg>
+
+        {/* Enlarged center featured arch */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 z-[100] flex h-[80%] max-h-[470px] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+          <button
+            ref={featuredArchRef}
+            type="button"
+            data-featured-trigger
+            data-cursor="expand"
+            onClick={() => go(`/projects/${activeProject.slug}/`, featuredArchRef.current)}
+            aria-label={`Open ${activeProject.title}`}
+            className="group pointer-events-auto arch-crop relative block h-full aspect-[3/4] overflow-hidden ring-1 ring-beige-light/25 shadow-[0_32px_70px_-16px_rgba(20,16,13,0.42)] transition-shadow duration-500 ease-settle hover:ring-beige-light/70"
           >
-            <ellipse
-              cx="500"
-              cy="288"
-              rx="420"
-              ry="216"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeDasharray="4 6"
-            />
-          </svg>
-
-          <div className="pointer-events-none absolute left-1/2 top-[47%] z-[100] flex h-[70%] max-h-[430px] -translate-x-1/2 -translate-y-1/2 flex-col items-center">
-            <button
-              ref={featuredArchRef}
-              type="button"
-              data-featured-trigger
-              onClick={() => go(`/projects/${activeProject.slug}/`, featuredArchRef.current)}
-              aria-label={`Open ${activeProject.title}`}
-              className="group pointer-events-auto arch-crop relative block h-full aspect-[3/4.1] overflow-hidden shadow-[0_24px_60px_rgba(41,39,37,0.16)]"
-            >
-              {projects.map((proj, idx) => {
-                const isCurrent = idx === activeIndex;
-                const isGhost = ghostIndex !== null && ghostIndex === idx && !isCurrent;
-                return (
-                  <div
-                    key={proj.slug}
-                    className="absolute inset-0 transition-all duration-[1200ms] ease-settle"
-                    style={{
-                      opacity: isCurrent ? 1 : isGhost ? 0.38 : 0,
-                      transform: isCurrent ? 'scale(1)' : 'scale(1.06)',
-                      zIndex: isCurrent ? 2 : isGhost ? 3 : 1,
-                    }}
-                  >
-                    <Photo
-                      asset={proj.cover}
-                      arch
-                      tag={false}
-                      className="h-full w-full"
-                      imgClassName="group-hover:scale-[1.03]"
-                    />
-                  </div>
-                );
-              })}
-            </button>
-
-            <p className="mt-2.5 max-w-[260px] truncate text-center text-[10px] uppercase tracking-[0.2em] text-muted">
-              No. {activeProject.number} — {activeProject.type}
-            </p>
-          </div>
-
-          {projects.map((proj, idx) => (
-            <button
-              key={proj.slug}
-              ref={(el) => {
-                thumbRefs.current[idx] = el;
-              }}
-              type="button"
-              aria-label={`${proj.title}, ${proj.type}`}
-              onMouseEnter={() => setGhostIndex(idx)}
-              onMouseLeave={() => setGhostIndex(null)}
-              onClick={() => {
-                if (performance.now() < suppressClickUntil.current) return;
-                if (idx === activeIndex) {
-                  go(`/projects/${proj.slug}/`, featuredArchRef.current);
-                } else {
-                  goTo(idx);
-                }
-              }}
-              className="group absolute left-0 top-0 w-20 text-left will-change-transform focus-visible:outline-offset-4 xl:w-24"
-            >
-              <div
-                data-thumb-media
-                className="aspect-[3/4] w-full overflow-hidden rounded-sm shadow-md transition-transform duration-300 ease-settle group-hover:-translate-y-1.5"
-              >
-                <Photo asset={proj.thumb} compact tag={false} className="h-full w-full" />
-              </div>
-              <span
-                data-thumb-label
-                className="mt-1.5 block truncate text-[10px] uppercase tracking-[0.16em] text-display"
-              >
-                {proj.number} · {proj.title}
-              </span>
-            </button>
-          ))}
+            {projects.map((proj, idx) => {
+              const isCurrent = idx === activeIndex;
+              const isGhost = ghostIndex !== null && ghostIndex === idx && !isCurrent;
+              return (
+                <div
+                  key={proj.slug}
+                  className="absolute inset-0 transition-all duration-[1100ms] ease-settle"
+                  style={{
+                    opacity: isCurrent ? 1 : isGhost ? 0.35 : 0,
+                    transform: isCurrent ? 'scale(1)' : 'scale(1.05)',
+                    zIndex: isCurrent ? 2 : isGhost ? 3 : 1,
+                  }}
+                >
+                  <Photo
+                    asset={proj.cover}
+                    arch
+                    tag={false}
+                    className="h-full w-full"
+                    imgClassName="group-hover:scale-[1.035]"
+                  />
+                </div>
+              );
+            })}
+          </button>
         </div>
+
+        {/* Pure photo orbiting cards (no crowded floating labels) */}
+        {projects.map((proj, idx) => (
+          <button
+            key={proj.slug}
+            ref={(el) => {
+              thumbRefs.current[idx] = el;
+            }}
+            type="button"
+            data-cursor="expand"
+            aria-label={`${proj.title}, ${proj.type}`}
+            onMouseEnter={() => setGhostIndex(idx)}
+            onMouseLeave={() => setGhostIndex(null)}
+            onClick={() => {
+              if (performance.now() < suppressClickUntil.current) return;
+              if (idx === activeIndex) {
+                go(`/projects/${proj.slug}/`, featuredArchRef.current);
+              } else {
+                goTo(idx);
+              }
+            }}
+            className="group absolute left-0 top-0 w-24 will-change-transform focus-visible:outline-offset-4 lg:w-28 xl:w-32"
+          >
+            <div
+              data-thumb-media
+              className="relative aspect-[3/4] w-full overflow-hidden rounded-md ring-1 ring-line/60 shadow-[0_14px_30px_-10px_rgba(20,16,13,0.38)] transition-[transform,border-radius,box-shadow] duration-500 ease-settle group-hover:-translate-y-2 group-hover:rounded-xl group-hover:ring-[1.5px] group-hover:ring-beige-light/85"
+            >
+              <Photo
+                asset={proj.thumb}
+                compact
+                tag={false}
+                className="h-full w-full"
+                imgClassName="group-hover:scale-[1.06]"
+              />
+            </div>
+          </button>
+        ))}
       </div>
 
-      <div className="relative z-20 mx-auto flex w-full max-w-site shrink-0 items-center justify-between border-t border-line/80 bg-surface px-14 pt-3 theme-transition">
-        <div key={activeProject.slug} className="animate-roll overflow-hidden">
-          <p className="font-display text-2xl text-display xl:text-3xl">
+      {/* Single calm footer strip */}
+      <div className="relative z-20 mx-auto flex w-full max-w-site shrink-0 items-center justify-between gap-6 border-t border-line/70 px-10 pt-4 xl:px-14">
+        <div key={activeProject.slug} className="animate-roll min-w-0 overflow-hidden">
+          <p className="truncate font-display text-2xl text-display xl:text-[28px]">
             {activeProject.title}{' '}
-            <span className="italic text-accent">— {activeProject.type}</span>
+            <span className="italic text-accent">{activeProject.type}</span>
+          </p>
+          <p className="text-caption mt-0.5">
+            {activeProject.city} · {activeProject.year}
           </p>
         </div>
 
-        <div className="flex items-center gap-6">
-          <p className="text-caption">
-            {activeProject.city} · {activeProject.year} · Placeholder project
-          </p>
+        <div className="flex shrink-0 items-center gap-5">
+          <div className="hidden items-center gap-3 xl:flex">
+            <span className="font-display text-lg leading-none text-display">
+              {activeProject.number}{' '}
+              <span className="text-sm text-muted">/ {String(total).padStart(2, '0')}</span>
+            </span>
+            <div className="h-[1.5px] w-20 bg-line">
+              <div
+                className="h-full origin-left bg-accent transition-transform duration-[650ms] ease-settle"
+                style={{ transform: `scaleX(${(activeIndex + 1) / total})` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              aria-label="Previous project"
+              onClick={() => goTo(activeIndex - 1, 1.05)}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-xs text-display transition-colors hover:border-accent hover:text-accent"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              aria-label="Next project"
+              onClick={() => goTo(activeIndex + 1, 1.05)}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-xs text-display transition-colors hover:border-accent hover:text-accent"
+            >
+              →
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => go(`/projects/${activeProject.slug}/`, featuredArchRef.current)}
-            className="rounded-full bg-display px-5 py-2 text-[11px] uppercase tracking-[0.18em] text-ground transition-opacity hover:opacity-90"
+            className="rounded-full bg-display px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ground transition-opacity hover:opacity-90"
           >
             View project →
           </button>

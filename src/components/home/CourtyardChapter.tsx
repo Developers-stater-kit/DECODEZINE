@@ -103,7 +103,13 @@ export function CourtyardChapter() {
             if (progressBarRef.current) {
               progressBarRef.current.style.transform = `scaleX(${p})`;
             }
-            invalidateRef.current();
+            if (p < 0.965) {
+              invalidateRef.current();
+            }
+
+            if (canvasWrap) {
+              canvasWrap.style.visibility = p >= 0.975 ? 'hidden' : 'visible';
+            }
 
             const stageIdx = courtyardData.stages.findIndex((s) => p >= s.start && p < s.end);
             const resolved = stageIdx === -1 ? courtyardData.stages.length - 1 : stageIdx;
@@ -181,7 +187,7 @@ export function CourtyardChapter() {
         />
 
         {/* 3D Canvas */}
-        <div ref={canvasWrapRef} className="absolute inset-0 z-0">
+        <div ref={canvasWrapRef} className="absolute inset-0 z-0 will-change-[opacity]">
           {mountedScene && (
             <CourtyardScene
               progRef={progRef}
@@ -196,7 +202,7 @@ export function CourtyardChapter() {
         <div
           ref={photoWrapRef}
           style={{ opacity: 0, clipPath: 'inset(38% 46% 38% 46% round 999px 999px 0 0)' }}
-          className="absolute inset-0 z-10 overflow-hidden"
+          className="absolute inset-0 z-10 overflow-hidden will-change-[clip-path,opacity]"
         >
           <Photo asset={courtyardData.finalAsset} tag={false} className="h-full w-full" />
           {theme === 'evening' && (
@@ -226,13 +232,13 @@ export function CourtyardChapter() {
         {/* Desktop Copy Rail */}
         <div
           ref={desktopRailRef}
-          className="pointer-events-none absolute inset-y-0 z-20 hidden w-[36vw] max-w-[490px] flex-col justify-between pb-8 pt-24 lg:flex xl:pb-10 xl:pt-28"
+          className="pointer-events-none absolute inset-y-0 z-20 hidden w-[32vw] max-w-[420px] flex-col justify-between pb-8 pt-24 lg:flex xl:pb-10 xl:pt-28"
           style={{
             left: 'max(0px, calc((100vw - 1440px) / 2))',
             paddingLeft: '56px',
-            paddingRight: '48px',
+            paddingRight: '44px',
             background:
-              'linear-gradient(90deg, rgb(var(--cy-bg) / 0.94) 0%, rgb(var(--cy-bg) / 0.76) 75%, transparent 100%)',
+              'linear-gradient(90deg, rgb(var(--cy-bg) / 0.92) 0%, rgb(var(--cy-bg) / 0.68) 64%, transparent 100%)',
           }}
         >
           <div>

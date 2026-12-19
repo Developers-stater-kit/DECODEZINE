@@ -35,6 +35,7 @@ export function HeroChapter() {
             clipPath: 'inset(0 0% 0 0% round 999px 999px 0 0)',
             duration: MOTION.cinematicDur,
             ease: MOTION.reveal,
+            clearProps: 'clipPath',
           },
           0.2,
         );
@@ -83,7 +84,7 @@ export function HeroChapter() {
       }
 
       if (header) {
-        tl.fromTo(header, { y: -12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 1.4);
+        tl.fromTo(header, { y: -12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, 0.85);
       }
     },
     { scope: sectionRef },
@@ -153,7 +154,7 @@ export function HeroChapter() {
               as="h1"
               reveal={false}
               lines={hero.lines}
-              className="text-[clamp(44px,11vw,58px)] sm:text-[clamp(52px,8vw,86px)] lg:text-[clamp(56px,6.8vw,118px)] xl:text-[clamp(68px,7.2vw,124px)]"
+              className="text-[clamp(40px,10vw,54px)] sm:text-[clamp(48px,7.2vw,76px)] lg:text-[clamp(50px,5.8vw,98px)] xl:text-[clamp(60px,6.1vw,106px)]"
             />
           </div>
 

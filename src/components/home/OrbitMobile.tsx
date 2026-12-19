@@ -126,7 +126,7 @@ export function OrbitMobile({ projects }: OrbitMobileProps) {
         className="thread-x pointer-events-none absolute inset-y-0 z-10 w-[1px] bg-thread/30"
       />
 
-      <p className="text-label mb-3">II — The Rooms · Selected work</p>
+      <p className="text-label mb-3">II · Selected work</p>
       <Lines
         as="h2"
         lines={[{ text: 'Rooms, in orbit.', italicWord: 'in orbit.' }]}
@@ -185,11 +185,11 @@ export function OrbitMobile({ projects }: OrbitMobileProps) {
       <div className="mt-6 border-t border-line pt-5">
         <div key={active.slug} className="animate-roll">
           <p className="font-display text-3xl text-display">
-            {active.title} <span className="italic text-accent">— {active.type}</span>
+            {active.title} <span className="italic text-accent">{active.type}</span>
           </p>
         </div>
         <p className="mt-1 text-caption">
-          {active.city} · {active.year} · Placeholder project
+          {active.city} · {active.year}
         </p>
 
         <div className="mt-5 flex items-center justify-between gap-4">

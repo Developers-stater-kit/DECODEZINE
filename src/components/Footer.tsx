@@ -1,23 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import { siteData } from '@/utils/data-content';
-import { LogoMark } from '@/components/Logo';
 
 export function Footer() {
   return (
     <footer className="border-t border-line bg-ground theme-transition">
-      <div className="mx-auto max-w-site px-5 pb-12 pt-16 md:px-10 md:pt-24 lg:px-14">
-        <div className="mb-14 flex items-center gap-6 overflow-hidden">
-          <LogoMark className="hidden h-20 w-16 shrink-0 text-display md:block lg:h-28 lg:w-24" />
-          <p
-            className="font-display italic leading-[0.88] tracking-tight text-display"
-            style={{ fontSize: 'clamp(44px, 10vw, 152px)' }}
-          >
-            {siteData.brand.name}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-site px-5 pb-12 pt-14 md:px-10 md:pt-16 lg:px-14">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-label mb-3">Concept</p>
             <p className="font-display text-2xl text-display">{siteData.brand.concept}</p>

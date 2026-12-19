@@ -19,6 +19,7 @@ export function useReveals(scopeRef: RefObject<HTMLElement | null>) {
           duration: MOTION.revealDur,
           ease: MOTION.settle,
           stagger: 0.08,
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
             start: 'top 85%',
@@ -37,6 +38,7 @@ export function useReveals(scopeRef: RefObject<HTMLElement | null>) {
             duration: 1.3,
             delay,
             ease: MOTION.reveal,
+            clearProps: 'clipPath',
             scrollTrigger: {
               trigger: el,
               start: 'top 88%',
@@ -54,6 +56,7 @@ export function useReveals(scopeRef: RefObject<HTMLElement | null>) {
           duration: 1.1,
           delay,
           ease: MOTION.settle,
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
             start: 'top 90%',
